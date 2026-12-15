@@ -1,43 +1,59 @@
-Welcome to the Data Warehouse and Analytics Project repository! 
-This project demonstrates a comprehensive data warehousing and analytics solution, from building a data warehouse to generating actionable insights. Designed as a portfolio project, it highlights industry best practices in data engineering and analytics.
+# SQL Data Warehouse Project
 
----
+A modern data warehouse built with SQL Server that consolidates sales data
+from two source systems (ERP and CRM) into a single analytical model for
+reporting and analysis.
 
-## Project Requirements
+## Architecture
 
-### Building the Data Warehouse (Data Engineering) 
+The warehouse follows the medallion architecture:
 
-### Objective
-Develop a modern data warehouse using SQL Server to consolidate sales data, enabling analytical reporting and informed decision-making.
+- **Bronze:** raw data ingested from CSV source files
+- **Silver:** cleansed, standardised and integrated data
+- **Gold:** business-ready star schema (fact and dimension tables) for reporting
 
-#### Specifications
-- **Data Sources**: Import data from two source systems (ERP and CRM) provided as CSV files.
+![Data architecture](docs/data_architecture.png)
 
-- **Data Quality**: Cleanse and resolve data quality issues prior to analysis.
+![Data flow](docs/Data_flow%20Diagram.png)
 
-- **Integration**: Combine both sources into a single, user-friendly data model designed for      analytical queries.
+## Data model
 
-- **Scope**: Focus on the latest dataset only; historization of data is not required.
+![Data integration model](docs/Data%20Integration%20Model.png)
 
-- **Documentation**: Provide clear documentation of the data model to support both business stakeholders and analytics teams.
-----
+![Data mart](docs/Data%20Mart.png)
 
-### BI: Analytics & Reporting (Data Analytics)
+## What this project demonstrates
 
-### Objective
-Develop SQL-based analytics to deliver detailed insights into:
+- ETL design with stored procedures (e.g. `bronze.load_bronze` with `BULK INSERT`)
+- Data cleansing and standardisation rules in the Silver layer
+- Dimensional modelling (star schema) in the Gold layer
+- Data-quality tests for the Silver and Gold layers
 
-**Customer Behavior**
+## Repository structure
 
-**Product Performance**
+- `datasets/` — expected location of the ERP/CRM source CSV files (see `datasets/README.md`)
+- `scripts/` — `init_database.sql` plus Bronze/Silver/Gold DDL and load procedures
+- `tests/` — quality checks for the Silver and Gold layers
+- `docs/` — architecture, data-flow and data-model diagrams
 
-**Sales Trends**
+## How to run
 
-These insights empower stakeholders with key business metrics, enabling strategic decision-making.
+1. Run `scripts/init_database.sql` to create the database and schemas.
+2. Place the ERP and CRM CSV files in `datasets/` (details in `datasets/README.md`).
+3. Run `scripts/bronze/ddl_bronze.SQL`, then `scripts/bronze/proc_load_bronze.sql` and execute `bronze.load_bronze`.
+4. Run `scripts/silver/ddl_silver.sql`, then `scripts/silver/proc_load_silver.sql`.
+5. Run `scripts/gold/ddl_gold.sql` to build the Gold views.
+6. Run the checks in `tests/` (`quality_checks_silver.sql`, `quality_checks_gold.sql`).
 
-----
-## License
-This project is licensed under the MIT License. You are free to use, modify, and share this project with proper attribution.
+## Next step
 
-## About Me
-Hi their I'm Mohammed Qasem.I'm a Data Analyst & BI Developer 
+A Power BI dashboard on the Gold layer is in progress.
+
+## Related project
+
+Analytical queries on the Gold layer:
+[SQL Data Analytics Project](https://github.com/MoQasem2/SQL-data-analytics-project)
+
+## About me
+
+Mohammed Qasem — Data Analyst & BI Developer (SQL · Python · Power BI), Munich.
